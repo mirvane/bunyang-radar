@@ -10,7 +10,7 @@ import '../core/user_store.dart';
 import '../widgets/ad_banner.dart';
 import 'subscription_editor.dart';
 
-const privacyUrl = 'https://mirvane.github.io/bunyang-radar/privacy.html';
+const privacyUrl = 'https://mirvane.github.io/housing-alert/privacy.html';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
