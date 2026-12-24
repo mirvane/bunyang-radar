@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/models.dart';
 import 'core/providers.dart';
 import 'core/reminders.dart';
+import 'core/review.dart';
 import 'core/theme.dart';
 import 'core/user_store.dart';
 import 'screens/calendar_screen.dart';
@@ -100,6 +101,7 @@ class _HousingAppState extends ConsumerState<HousingApp> {
     // 기기 설정에서 알림을 켜고 돌아온 경우 등: 상태를 다시 확인하고 맞춘다.
     _lifecycle = AppLifecycleListener(onResume: _onResume);
     WidgetsBinding.instance.addPostFrameCallback((_) => _remind());
+    countOpenAndMaybeAskReview(ref.read(prefsProvider));
   }
 
   late final AppLifecycleListener _lifecycle;

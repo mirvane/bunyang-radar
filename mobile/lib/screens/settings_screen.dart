@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/models.dart';
 import '../core/providers.dart';
+import '../core/review.dart';
 import '../core/user_store.dart';
 import '../widgets/ad_banner.dart';
 import 'subscription_editor.dart';
@@ -192,6 +193,42 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   onPressed: busy ? null : _import,
                   icon: const Icon(Icons.file_download_outlined),
                   label: const Text('파일에서 가져오기'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 28),
+          const Divider(),
+          const SizedBox(height: 8),
+          Text('앱이 도움이 됐다면', style: t.titleMedium),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () async {
+                    try {
+                      await shareApp();
+                    } catch (_) {
+                      _toast('공유 창을 열지 못했어요');
+                    }
+                  },
+                  icon: const Icon(Icons.share_outlined),
+                  label: const Text('친구에게 공유'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () async {
+                    try {
+                      await openStorePage();
+                    } catch (_) {
+                      _toast('Play 스토어를 열지 못했어요');
+                    }
+                  },
+                  icon: const Icon(Icons.star_outline),
+                  label: const Text('앱 평가하기'),
                 ),
               ),
             ],
